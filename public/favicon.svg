@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="50" cy="50" r="46" />
+    </clipPath>
+  </defs>
+  <!-- Beautiful emerald brand border/background -->
+  <circle cx="50" cy="50" r="49" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <!-- Logo image clipped to a perfect circle -->
+  <image href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUK_9ZCdRlExTL1aNv63P2ncbFpEO60hL4XA&amp;s" x="4" y="4" width="92" height="92" clip-path="url(#circleClip)" />
+</svg>

@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Globe, ChevronDown, Smartphone, Download, Share, PlusSquare, ArrowLeftRight, LayoutGrid, Sparkles, Compass, Navigation, Mountain, History, Camera, CloudSun } from 'lucide-react';
+import { Menu, X, Phone, Globe, ChevronDown, Smartphone, Download, Share, PlusSquare, ArrowLeftRight, LayoutGrid, Sparkles, Compass, Navigation, Mountain, History, Camera, CloudSun, ShieldCheck } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { useData } from '../context/DataContext';
 import { LOGO_URL, CONTENT } from '../constants';
 import { Language } from '../types';
 
@@ -11,6 +12,7 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
+  const { isAdminAuthenticated } = useData();
   const [isOpen, setIsOpen] = useState(false);
   const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState<string | null>(null);
   
@@ -175,6 +177,20 @@ const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
                 >
                   <CloudSun size={16} className="text-emerald-600" />
                   <span>{isUrdu ? "لائیو موسم" : "Live Weather"}</span>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    window.dispatchEvent(new CustomEvent('open-admin-modal'));
+                  }}
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-600 hover:text-white hover:shadow-[0_4px_14px_rgba(16,185,129,0.4)] hover:-translate-y-0.5 transition-all duration-200 text-left cursor-pointer"
+                >
+                  <ShieldCheck size={16} className={isAdminAuthenticated ? "text-emerald-500" : "text-emerald-600"} />
+                  <span>
+                    {isAdminAuthenticated 
+                      ? (isUrdu ? "ایڈمن پینل (لاگ ان)" : "Admin Panel (Active)") 
+                      : (isUrdu ? "ایڈمن لاگ ان" : "Admin Auth")}
+                  </span>
                 </button>
 
                 <div className="my-1.5 border-t border-gray-100"></div>

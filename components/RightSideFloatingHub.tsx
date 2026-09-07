@@ -474,9 +474,14 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
         setIsSliderVisible(true);
       }
     };
+    const handleOpenAdminModal = () => {
+      setShowAdminModal(true);
+    };
     window.addEventListener('open-floating-hub', handleOpenHubEvent);
+    window.addEventListener('open-admin-modal', handleOpenAdminModal);
     return () => {
       window.removeEventListener('open-floating-hub', handleOpenHubEvent);
+      window.removeEventListener('open-admin-modal', handleOpenAdminModal);
     };
   }, []);
 
