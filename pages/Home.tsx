@@ -6,7 +6,7 @@ import FacebookVideoShowcase from '../components/FacebookVideoShowcase';
 import SEO from '../components/SEO';
 import { Mountain, Users, Camera, Star, Quote, MapPin, Bus, Zap, Moon, Compass, Shield, Wind, Calendar, ArrowRight, ArrowLeft, Award, Phone, MessageCircle, Sparkles } from 'lucide-react';
 import { Language, Comment } from '../types';
-import { CONTENT, GALLERY_IMAGES, TESTIMONIALS, JSONBIN_BIN_ID, JSONBIN_API_KEY } from '../constants';
+import { CONTENT, GALLERY_IMAGES, TESTIMONIALS } from '../constants';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
 
@@ -46,8 +46,7 @@ const PartnerLogo = ({ partner }: { partner: any }) => {
 const Home: React.FC<HomeProps> = ({ lang }) => {
   const t = CONTENT[lang];
   const isUrdu = lang === 'ur';
-  const { packages, history } = useData(); // Use dynamic data
-  const [recentComments, setRecentComments] = useState<Comment[]>([]);
+  const { packages, history, comments } = useData(); // Use dynamic data
   const [currentSlide, setCurrentSlide] = useState(0);
 
   // Auto-advance banner slider every 7 seconds
@@ -59,32 +58,6 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
     return () => clearInterval(interval);
   }, [packages?.length]);
 
-  // Fetch comments for the Testimonials section
-  useEffect(() => {
-    const fetchComments = async () => {
-      // Don't fetch if keys are not set
-      if ((JSONBIN_BIN_ID as string) === "REPLACE_WITH_YOUR_BIN_ID" || (JSONBIN_API_KEY as string) === "REPLACE_WITH_YOUR_API_KEY") return;
-
-      try {
-        const response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, {
-          headers: {
-            'X-Master-Key': JSONBIN_API_KEY
-          }
-        });
-        
-        if (!response.ok) return; // Silent fail, fall back to static
-        
-        const data = await response.json();
-        const remoteComments = Array.isArray(data.record) ? data.record : [];
-        setRecentComments(remoteComments);
-      } catch (err) {
-        console.error("Error fetching comments for testimonials:", err);
-      }
-    };
-
-    fetchComments();
-  }, []);
-
   const features = [
     { icon: <Mountain size={32} />, title: t.features.adventure, color: "bg-blue-100 text-blue-600" },
     { icon: <Camera size={32} />, title: t.features.cultural, color: "bg-amber-100 text-amber-600" },
@@ -95,9 +68,9 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
   const showcaseImages = GALLERY_IMAGES.slice(0, 3);
 
   // Determine what to show in testimonials (Dynamic vs Static)
-  const showDynamicTestimonials = recentComments.length > 0;
+  const showDynamicTestimonials = Array.isArray(comments) && comments.length > 0;
   // Get top 3 latest comments
-  const dynamicTestimonials = recentComments.slice(0, 3);
+  const dynamicTestimonials = Array.isArray(comments) ? comments.slice(0, 3) : [];
 
   // Use only first 3 packages for home page
   const displayPackages = packages.slice(0, 3);

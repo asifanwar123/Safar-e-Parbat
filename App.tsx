@@ -15,7 +15,6 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import FloatingInquiry from './components/FloatingInquiry';
 import RightSideFloatingHub from './components/RightSideFloatingHub';
-import FloatingDepartureBanner from './components/FloatingDepartureBanner';
 import { Language, VisitorLog } from './types';
 import { DataProvider, useData } from './context/DataContext';
 
@@ -41,7 +40,10 @@ const VisitorTracker = () => {
 
         // Try to fetch geographic data silently
         try {
-            const response = await fetch('https://ipwho.is/');
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            const response = await fetch('https://ipwho.is/', { signal: controller.signal });
+            clearTimeout(timeoutId);
             if (response.ok) {
                 const data = await response.json();
                 if (data && data.success) {
@@ -54,7 +56,10 @@ const VisitorTracker = () => {
 
         if (!geoData) {
             try {
-                const response = await fetch('https://ipapi.co/json/');
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3000);
+                const response = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+                clearTimeout(timeoutId);
                 if (response.ok) {
                     const data = await response.json();
                     if (data && data.ip) {
@@ -139,7 +144,6 @@ const App: React.FC = () => {
               </main>
               <RightSideFloatingHub lang={lang} />
               <FloatingInquiry lang={lang} />
-              <FloatingDepartureBanner lang={lang} />
               <Footer lang={lang} />
           </div>
         </Router>

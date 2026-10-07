@@ -290,7 +290,6 @@ const DestinationWeatherWidget: React.FC<DestinationWeatherWidgetProps> = ({ lan
               daily: forecastDays
             };
           } catch (err) {
-            console.error(`Failed to fetch weather for ${dest.id}`, err);
             // Fallback reasonable seasonal values for Northern Pakistan if offline
             results[dest.id] = {
               temp: dest.id === 'islamabad' ? 32 : dest.id === 'skardu' ? 21 : dest.id === 'hunza' ? 19 : 23,

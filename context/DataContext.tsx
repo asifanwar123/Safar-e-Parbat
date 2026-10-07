@@ -70,40 +70,48 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // 1. Try Cloud First (if configured)
     if (isConfigured) {
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
         // Add timestamp to prevent caching
         const response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest?t=${Date.now()}`, {
           headers: { 
               'X-Master-Key': JSONBIN_API_KEY,
               'Cache-Control': 'no-cache'
-          }
+          },
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         
         if (response.ok) {
           const data = await response.json();
           const record = data.record;
-          updateState(record);
-          
-          // Sync Cloud data to LocalStorage for backup
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(record));
-          loaded = true;
-        } else {
-            if (!silent) console.warn("Cloud fetch failed, falling back to local storage.");
+          if (record) {
+            updateState(record);
+            
+            // Sync Cloud data to LocalStorage for backup
+            try {
+              localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(record));
+            } catch (e) {
+              // LocalStorage catch
+            }
+            loaded = true;
+          }
         }
       } catch (error) {
-        if (!silent) console.error("Failed to fetch data from cloud:", error);
+        // Graceful silent fallback to local storage
       }
     }
 
     // 2. Fallback to LocalStorage if Cloud failed or not configured
     if (!loaded) {
-        const local = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (local) {
-            try {
-                const parsed = JSON.parse(local);
-                updateState(parsed);
-            } catch (e) {
-                if (!silent) console.error("Failed to parse local storage", e);
-            }
+        try {
+          const local = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (local) {
+              const parsed = JSON.parse(local);
+              updateState(parsed);
+          }
+        } catch (e) {
+          // Fallback catch
         }
     }
     
@@ -114,9 +122,9 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       // Handle legacy structure (array of comments) vs new structure (CloudData)
       if (Array.isArray(record)) {
            setComments(record);
-      } else {
-           if (record.packages) setPackages(record.packages);
-           if (record.history) {
+      } else if (record && typeof record === 'object') {
+           if (record.packages && Array.isArray(record.packages)) setPackages(record.packages);
+           if (record.history && Array.isArray(record.history)) {
                 // Ensure all default INITIAL_HISTORY items are loaded by merging them in
                 const mergedHistory = [...record.history];
                 INITIAL_HISTORY.forEach(initItem => {
@@ -129,17 +137,17 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
            } else {
                 setHistory(INITIAL_HISTORY);
            }
-           if (record.comments) setComments(record.comments);
-           if (record.visitorLogs) setVisitorLogs(record.visitorLogs);
+           if (record.comments && Array.isArray(record.comments)) setComments(record.comments);
+           if (record.visitorLogs && Array.isArray(record.visitorLogs)) setVisitorLogs(record.visitorLogs);
       }
   };
 
   useEffect(() => {
     fetchData();
-    // Live polling every 8 seconds so any viewer receives Coming Tours updates live
+    // Polling every 15 seconds to sync data smoothly
     const pollInterval = setInterval(() => {
       fetchData(true);
-    }, 8000);
+    }, 15000);
     return () => clearInterval(pollInterval);
   }, []);
 
@@ -151,7 +159,7 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newData));
     } catch (e) {
-        console.error("Local storage save failed (quota exceeded?)", e);
+        // Local storage save catch
     }
 
     // 2. Try Save to Cloud
@@ -162,24 +170,26 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
       const response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           'X-Master-Key': JSONBIN_API_KEY
         },
-        body: JSON.stringify(newData)
+        body: JSON.stringify(newData),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
       
       if(response.ok) {
           setSaveStatus('saved');
       } else {
-          console.error("Cloud save failed:", await response.text());
           setSaveStatus('saved-local'); // Fallback status
       }
     } catch (error) {
-      console.error("Failed to save to cloud:", error);
-      setSaveStatus('saved-local'); // Fallback status
+      setSaveStatus('saved-local'); // Graceful fallback
     } finally {
       setTimeout(() => setSaveStatus('idle'), 2000);
     }
