@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Hero from '../components/Hero';
+import AdsterraBanner from '../components/AdsterraBanner';
 import RegionalTours from '../components/RegionalTours';
 import FacebookVideoShowcase from '../components/FacebookVideoShowcase';
 import SEO from '../components/SEO';
@@ -127,6 +128,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
         lang={lang}
       />
       <Hero lang={lang} />
+      <AdsterraBanner />
 
       {/* Dynamic Upcoming departures Banner / Slider */}
       {packages && packages.length > 0 && (
