@@ -208,7 +208,10 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
               </a>
             </p>
           </div>
-          <div className="flex gap-6 items-center">
+          <div className="flex gap-6 items-center flex-wrap">
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className={`hover:text-white transition ${isUrdu ? 'font-urdu text-base' : ''}`}>
+              {isUrdu ? 'سائٹ میپ' : 'Sitemap'}
+            </a>
             <Link to="/privacy" className={`hover:text-white transition ${isUrdu ? 'font-urdu text-base' : ''}`}>
               {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}
             </Link>
