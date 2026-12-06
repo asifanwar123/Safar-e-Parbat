@@ -12,12 +12,12 @@ interface SEOProps {
   lang?: Language;
 }
 
-// Google standard length descriptions (120-160 chars)
-const defaultDescriptionEn = "Discover Pakistan with Safar-e-Parbat. Book luxury and budget tour packages to Hunza, Skardu, Kashmir, and Swat with DTS & SECP registration.";
-const defaultDescriptionUr = "سفرِ پربت کے ساتھ پاکستان دریافت کریں۔ ہنزہ، سکردو، کشمیر اور سوات کے لیے پرتعیش ٹور پیکیجز بک کریں۔ ڈی ٹی ایس اور ایس ای سی پی رجسٹرڈ۔";
+// 135 characters or less, leading with main value
+const defaultDescriptionEn = "Book top-rated Pakistan tour packages. Explore Hunza, Skardu, Swat & Kashmir with expert guides & luxury transport.";
+const defaultDescriptionUr = "بہترین پاکستان ٹور پیکیجز بک کریں۔ ہنزہ، سکردو، سوات اور کشمیر کی سیر کریں۔";
 
-const defaultKeywordsEn = "Pakistan tour packages, Kashmir tours, China Border tour, Khunjerab Pass trip, Hunza valley tour, Skardu tour package, Swat valley tourism, Northern Pakistan tours";
-const defaultKeywordsUr = "پاکستان ٹور پیکیجز, کشمیر ٹور, ہنزہ ویلی ٹور, سکردو ٹور پیکیج, سوات ویلی ٹورز, شمالی علاقہ جات";
+const defaultKeywordsEn = "Pakistan tour packages, Hunza valley tour, Skardu tour, Kashmir travel packages, Swat valley trip, Northern Pakistan tourism, Khunjerab Pass, Safar-e-Parbat, Multan tours";
+const defaultKeywordsUr = "پاکستان ٹور پیکیجز, ہنزہ ویلی ٹور, سکردو ٹور, کشمیر ٹریول پیکیجز, سوات ویلی, شمالی علاقہ جات, سفر پربت";
 
 const defaultImage = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXNfoOW8gkcMJT4oB8U9ek5VU99sbX8iN5Wexb90sxtida_FpqS5MKUeyMvyn29CQ0HPckkRVAcweYacBGuW6-AgKMiyEifswoBmrp17rS_6zZQcqCzPto3M1skyEW4EFpMTdUrKs-91Tv-ehgGdZw9vvoajqt0L58-PI3S60idcSSNmTBeuuPffrKph0/s1600/Saif-ul-malook%20Lake.jpg";
 
@@ -32,13 +32,13 @@ export const SEO: React.FC<SEOProps> = ({
 }) => {
   const isUrdu = lang === 'ur';
 
-  // Google standard title length (30-60 characters)
-  const siteName = isUrdu ? 'سفر پربت - ٹورازم' : 'Safar-e-Parbat | Pakistan Tours';
-  const fullTitle = title ? `${title} | Safar-e-Parbat` : siteName;
+  // 50-60 characters, main topic near front
+  const defaultTitle = isUrdu ? 'پاکستان ٹور پیکیجز: ہنزہ، سکردو اور کشمیر ٹرپس' : 'Pakistan Tour Packages: Hunza, Skardu & Kashmir Trips';
+  const fullTitle = title ? `${title} | Safar-e-Parbat` : defaultTitle;
   
-  // Ensure description length is optimal (120-160 chars)
+  // Concise description (<= 135 chars)
   const rawDescription = description || (isUrdu ? defaultDescriptionUr : defaultDescriptionEn);
-  const metaDescription = rawDescription.length > 160 ? rawDescription.substring(0, 157) + '...' : rawDescription;
+  const metaDescription = rawDescription.length > 135 ? rawDescription.substring(0, 132) + '...' : rawDescription;
   
   const metaKeywords = keywords || (isUrdu ? defaultKeywordsUr : defaultKeywordsEn);
 
@@ -85,9 +85,9 @@ export const SEO: React.FC<SEOProps> = ({
       <link rel="canonical" href={fullCanonical} />
 
       {/* Hreflang Tags for Multilingual SEO */}
-      <link rel="alternate" hreflang="en" href={`${currentOrigin}/`} />
-      <link rel="alternate" hreflang="ur" href={`${currentOrigin}/`} />
-      <link rel="alternate" hreflang="x-default" href={`${currentOrigin}/`} />
+      <link rel="alternate" hrefLang="en" href={`${currentOrigin}/`} />
+      <link rel="alternate" hrefLang="ur" href={`${currentOrigin}/`} />
+      <link rel="alternate" hrefLang="x-default" href={`${currentOrigin}/`} />
 
       {/* Open Graph (Facebook / WhatsApp / LinkedIn) */}
       <meta property="og:site_name" content="Safar-e-Parbat Travel & Tourism" />
