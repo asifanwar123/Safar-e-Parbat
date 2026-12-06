@@ -121,9 +121,9 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
   return (
     <div className="bg-gray-50">
       <SEO 
-        title={isUrdu ? "پاکستان کے بہترین ٹور پیکیجز - ہنزہ، سکردو، کشمیر، سوات" : "Pakistan's Best Tour Packages - Kashmir, Hunza, Skardu, Swat, China Border"}
-        description={isUrdu ? "سفرِ پربت: پاکستان کے دلکش سیاحتی مقامات، گلگت، ہنزہ، سکردو، خنجراب پاس، سوات اور وادی نیلم کشمیر کے لیے فیملی، گروپ اور ہنی مون ٹور پیکیجز۔" : "Safar-e-Parbat is Pakistan's premier registered tourism agency offering luxury, budget, and customized tour packages to Kashmir, Hunza, Skardu, Swat, Gilgit, and the China Border (Khunjerab) with premium transport and hotel stays."}
-        keywords="Safar-e-Parbat, Pakistan tour packages, Kashmir tours, China Border tour, Khunjerab Pass travel, Hunza valley tour, Skardu tour package, Swat valley trip, Neelum Valley Kashmir, Malam Jabba Kalam, Pakistan tourism agency, family tour packages Pakistan, corporate tours Pakistan"
+        title={isUrdu ? "پاکستان ٹور پیکیجز: ہنزہ اور سکردو" : "Pakistan Tour Packages: Hunza & Skardu"}
+        description={isUrdu ? "سفرِ پربت: ہنزہ، سکردو، کشمیر اور سوات کے لیے پرتعیش ٹور پیکیجز۔" : "Book top-rated Pakistan tour packages to Hunza, Skardu, Kashmir & Swat with expert guides."}
+        keywords="Pakistan tour packages, Hunza tour, Skardu trip, Kashmir travel, Safar-e-Parbat"
         canonicalUrl="/"
         lang={lang}
       />
