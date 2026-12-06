@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://safar-e-parbat.ai.studio/sitemap.xml
+Sitemap: https://safareparbat.com/sitemap.xml
