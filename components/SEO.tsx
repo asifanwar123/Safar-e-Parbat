@@ -12,11 +12,12 @@ interface SEOProps {
   lang?: Language;
 }
 
-const defaultDescriptionEn = "Safar-e-Parbat is Pakistan's premier registered travel & tourism agency offering curated tour packages to Kashmir, Hunza, Skardu, Swat, Gilgit, and the China Border (Khunjerab Pass) with luxury transport from Multan, Lahore, Islamabad, and nationwide.";
-const defaultDescriptionUr = "سفرِ پربت پاکستان کی مستند رجسٹرڈ ٹریول اینڈ ٹورازم کمپنی ہے۔ کشمیر، ہنزہ، سکردو، سوات، گلگت اور پاک چین بارڈر (خنجراب پاس) کے لیے پرتعیش فیملی اور ہنی مون ٹور پیکیجز۔";
+// Google standard length descriptions (120-160 chars)
+const defaultDescriptionEn = "Discover Pakistan with Safar-e-Parbat. Book luxury and budget tour packages to Hunza, Skardu, Kashmir, and Swat with DTS & SECP registration.";
+const defaultDescriptionUr = "سفرِ پربت کے ساتھ پاکستان دریافت کریں۔ ہنزہ، سکردو، کشمیر اور سوات کے لیے پرتعیش ٹور پیکیجز بک کریں۔ ڈی ٹی ایس اور ایس ای سی پی رجسٹرڈ۔";
 
-const defaultKeywordsEn = "Pakistan tour packages, Kashmir tours, China Border tour, Khunjerab Pass trip, Hunza valley tour, Skardu tour package, Swat valley tourism, Northern Pakistan tours, Malam Jabba Kalam, Neelum Valley Azad Kashmir, Safar-e-Parbat travel, Multan to northern areas, Lahore to Hunza, Islamabad to Skardu, Pakistan tourism company, family vacation packages Pakistan, customized tour operator Pakistan";
-const defaultKeywordsUr = "پاکستان ٹور پیکیجز, کشمیر ٹور, پاک چین بارڈر ٹرپ, خنجراب پاس, ہنزہ ویلی ٹور, سکردو ٹور پیکیج, سوات ویلی ٹورز, شمالی علاقہ جات کی سیر, سفر پربت ٹریول, فیملی ٹور پیکیجز, ہنی مون ٹور پیکیج, ملتان سے ٹورز";
+const defaultKeywordsEn = "Pakistan tour packages, Kashmir tours, China Border tour, Khunjerab Pass trip, Hunza valley tour, Skardu tour package, Swat valley tourism, Northern Pakistan tours";
+const defaultKeywordsUr = "پاکستان ٹور پیکیجز, کشمیر ٹور, ہنزہ ویلی ٹور, سکردو ٹور پیکیج, سوات ویلی ٹورز, شمالی علاقہ جات";
 
 const defaultImage = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXNfoOW8gkcMJT4oB8U9ek5VU99sbX8iN5Wexb90sxtida_FpqS5MKUeyMvyn29CQ0HPckkRVAcweYacBGuW6-AgKMiyEifswoBmrp17rS_6zZQcqCzPto3M1skyEW4EFpMTdUrKs-91Tv-ehgGdZw9vvoajqt0L58-PI3S60idcSSNmTBeuuPffrKph0/s1600/Saif-ul-malook%20Lake.jpg";
 
@@ -31,18 +32,44 @@ export const SEO: React.FC<SEOProps> = ({
 }) => {
   const isUrdu = lang === 'ur';
 
-  // Base title
-  const siteName = isUrdu ? 'سفر پربت™ - ٹریول اینڈ ٹورازم' : 'Safar-e-Parbat™ | Pakistan Tourism';
-  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} - Explore Hunza, Skardu, Gilgit & Northern Pakistan`;
+  // Google standard title length (30-60 characters)
+  const siteName = isUrdu ? 'سفر پربت - ٹورازم' : 'Safar-e-Parbat | Pakistan Tours';
+  const fullTitle = title ? `${title} | Safar-e-Parbat` : siteName;
   
-  const metaDescription = description || (isUrdu ? defaultDescriptionUr : defaultDescriptionEn);
+  // Ensure description length is optimal (120-160 chars)
+  const rawDescription = description || (isUrdu ? defaultDescriptionUr : defaultDescriptionEn);
+  const metaDescription = rawDescription.length > 160 ? rawDescription.substring(0, 157) + '...' : rawDescription;
+  
   const metaKeywords = keywords || (isUrdu ? defaultKeywordsUr : defaultKeywordsEn);
 
-  // Compute canonical URL (fallback to current window origin if available)
-  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://safareparbat.com';
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://safar-e-parbat.ai.studio';
   const fullCanonical = canonicalUrl 
     ? (canonicalUrl.startsWith('http') ? canonicalUrl : `${currentOrigin}${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`)
-    : (typeof window !== 'undefined' ? window.location.href : 'https://safareparbat.com');
+    : (typeof window !== 'undefined' ? window.location.href : currentOrigin);
+
+  // Schema.org structured data JSON-LD
+  const schemaOrgJSONLD = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Safar-e-Parbat Travel & Tourism (SMC Private) Limited",
+    "alternateName": "سفرِ پربت",
+    "url": currentOrigin,
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUK_9ZCdRlExTL1aNv63P2ncbFpEO60hL4XA&s",
+    "description": metaDescription,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Multan / Islamabad",
+      "addressRegion": "Punjab",
+      "addressCountry": "PK"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+92-300-0000000",
+      "contactType": "customer service"
+    },
+    "areaServed": ["Pakistan", "International"],
+    "priceRange": "PKR 15,000 - PKR 500,000"
+  };
 
   return (
     <Helmet>
@@ -56,6 +83,11 @@ export const SEO: React.FC<SEOProps> = ({
       
       {/* Canonical URL */}
       <link rel="canonical" href={fullCanonical} />
+
+      {/* Hreflang Tags for Multilingual SEO */}
+      <link rel="alternate" hreflang="en" href={`${currentOrigin}/`} />
+      <link rel="alternate" hreflang="ur" href={`${currentOrigin}/`} />
+      <link rel="alternate" hreflang="x-default" href={`${currentOrigin}/`} />
 
       {/* Open Graph (Facebook / WhatsApp / LinkedIn) */}
       <meta property="og:site_name" content="Safar-e-Parbat Travel & Tourism" />
@@ -72,6 +104,11 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={ogImage} />
+
+      {/* Schema.org JSON-LD */}
+      <script type="application/ld+json">
+        {JSON.stringify(schemaOrgJSONLD)}
+      </script>
     </Helmet>
   );
 };
