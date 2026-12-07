@@ -27,6 +27,18 @@ const ScrollToTop = () => {
   return null;
 };
 
+// Route Restorer for SPA deep link refreshes
+const RouteRestorer = () => {
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const p = q.get('p');
+    if (p) {
+      window.history.replaceState(null, '', p + (q.get('q') ? '?' + q.get('q') : '') + window.location.hash);
+    }
+  }, []);
+  return null;
+};
+
 // Visitor Tracker Component
 const VisitorTracker = () => {
   const { logVisitor } = useData();
@@ -125,6 +137,7 @@ const App: React.FC = () => {
     <HelmetProvider>
       <DataProvider>
         <Router>
+          <RouteRestorer />
           <VisitorTracker />
           <ScrollToTop />
           <div className={`min-h-screen flex flex-col font-sans text-gray-900 ${lang === 'ur' ? 'font-urdu' : ''}`}>
