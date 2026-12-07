@@ -147,6 +147,7 @@ function injectRouteSEO(html: string, pathname: string, effectiveOrigin: string)
 async function startServer() {
   const app = express();
   const PORT = 3000;
+  app.set('trust proxy', true);
 
   // Security & HSTS Headers Middleware for EVERY response
   app.use((_req, res, next) => {
@@ -158,11 +159,20 @@ async function startServer() {
     next();
   });
 
-  // Normalize trailing slashes on non-root paths to align with canonical URLs
+  // Redirect www.safareparbat.com to canonical apex domain in a single hop, and normalize trailing slashes on subpages
   app.use((req, res, next) => {
+    const rawHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+    const hostNoPort = rawHost.replace(/:\d+$/, '').toLowerCase();
+    const cleanTarget = req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')
+      ? req.path.replace(/\/+$/, '') + req.url.slice(req.path.length)
+      : req.originalUrl;
+
+    if (hostNoPort === 'www.safareparbat.com') {
+      return res.redirect(301, `${ORIGIN}${cleanTarget}`);
+    }
+
     if (req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')) {
-      const query = req.url.slice(req.path.length);
-      return res.redirect(301, req.path.replace(/\/+$/, '') + query);
+      return res.redirect(301, cleanTarget);
     }
     next();
   });
