@@ -78,31 +78,26 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
   // Use first 3 history items
   const displayHistory = history.slice(0, 3);
 
-  // Partners Data with Logos (and fallbacks)
-  const partners = [
+  // Partners Data (using crisp built-in icons so no external logo URL 404s)
+  const partners: { name: string; logo?: string; color: string; bg: string; border: string; icon: React.ReactNode }[] = [
     { 
         name: "Faisal Movers", 
-        logo: "https://faisalmovers.com/wp-content/uploads/2021/04/FM-Logo.png", 
         color: "text-red-700", bg: "bg-white", border: "border-gray-200", icon: <Bus size={24}/> 
     },
     { 
         name: "Daewoo Express", 
-        logo: "https://daewoo.com.pk/assets/images/logo.png", 
         color: "text-blue-800", bg: "bg-white", border: "border-gray-200", icon: <Zap size={24}/> 
     },
     { 
         name: "Kainat Travels", 
-        logo: "https://kainattravels.com/assets/img/logo.png", 
         color: "text-orange-600", bg: "bg-white", border: "border-gray-200", icon: <Compass size={24}/> 
     },
     { 
         name: "Skyways", 
-        logo: "https://skyways.pk/assets/images/logo.png", 
         color: "text-sky-600", bg: "bg-white", border: "border-gray-200", icon: <Wind size={24}/> 
     },
     { 
         name: "Rajput Travels", 
-        logo: "https://rajputtravels.com/assets/images/logo.png", 
         color: "text-rose-800", bg: "bg-white", border: "border-gray-200", icon: <Shield size={24}/> 
     },
     { 
@@ -411,7 +406,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
                       </div>
 
                       {/* Decoration dots */}
-                      <div className={`absolute -top-4 -left-4 w-24 h-24 bg-[url('https://www.transparenttextures.com/patterns/dot-grid.png')] opacity-40 z-0 ${isUrdu ? '-right-4 left-auto' : ''}`}></div>
+                      <div className={`absolute -top-4 -left-4 w-24 h-24 bg-[radial-gradient(#16a34a_1.5px,transparent_1.5px)] [background-size:12px_12px] opacity-40 z-0 ${isUrdu ? '-right-4 left-auto' : ''}`}></div>
                   </div>
 
                   {/* Text Content */}

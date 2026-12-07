@@ -159,22 +159,40 @@ async function startServer() {
     next();
   });
 
-  // Redirect www.safareparbat.com to canonical apex domain in a single hop, and normalize trailing slashes on subpages
+  // Redirect www.safareparbat.com to canonical apex domain in a single hop, /index.html to /, and normalize trailing slashes on subpages
   app.use((req, res, next) => {
     const rawHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
     const hostNoPort = rawHost.replace(/:\d+$/, '').toLowerCase();
-    const cleanTarget = req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')
-      ? req.path.replace(/\/+$/, '') + req.url.slice(req.path.length)
-      : req.originalUrl;
+    const query = req.url.slice(req.path.length);
+    const cleanTarget = req.path === '/index.html'
+      ? '/' + query
+      : (req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')
+          ? req.path.replace(/\/+$/, '') + query
+          : req.originalUrl);
 
     if (hostNoPort === 'www.safareparbat.com') {
       return res.redirect(301, `${ORIGIN}${cleanTarget}`);
+    }
+
+    if (req.path === '/index.html') {
+      return res.redirect(301, cleanTarget);
     }
 
     if (req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')) {
       return res.redirect(301, cleanTarget);
     }
     next();
+  });
+
+  // Serve apple-touch-icon-precomposed.png directly from apple-touch-icon.png without redirect or 404
+  app.get('/apple-touch-icon-precomposed.png', (_req, res) => {
+    const prodIcon = path.resolve(__dirname, 'dist', 'apple-touch-icon.png');
+    const devIcon = path.resolve(__dirname, 'public', 'apple-touch-icon.png');
+    const iconPath = fs.existsSync(prodIcon) ? prodIcon : devIcon;
+    if (fs.existsSync(iconPath)) {
+      return res.sendFile(iconPath);
+    }
+    return res.status(404).end();
   });
 
   if (process.env.NODE_ENV !== 'production') {

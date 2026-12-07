@@ -80,7 +80,7 @@ const UPCOMING_TOURS: UpcomingTourItem[] = [
     seatsStatus: "few_left",
     seatsCountEn: "6 Seats Remaining",
     seatsCountUr: "6 نشستیں باقی",
-    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6w7U0e72gZ-n1GqK1JjJ0ZgGZ0lYV1G1a9G2c1vF-b6A7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2/s1600/skardu.jpg",
+    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7HKpyAjiDZWe0noR-9fCSTDth_o4YW5-DM6KESUmSn5MGEVjk6zPJwEfBUi_gs8BlgdxVPVObIG8tsMdTymTW0RN0sD6kjdxNgAneoe_hKvrR5sF1yCE2gcVYVfkOv3XywiSoAkL0NAjJoBQLdnCa1UTPGhKaCPtEsx25LYzd5UNz0bKn5qgTuaq7HTw/s1600/Sakurdu.jpg",
     badgeEn: "Confirmed",
     badgeUr: "روانگی کنفرم"
   },
