@@ -32,9 +32,9 @@ export const SEO: React.FC<SEOProps> = ({
 }) => {
   const isUrdu = lang === 'ur';
 
-  // 50-60 characters, main topic near front
-  const defaultTitle = isUrdu ? 'پاکستان ٹور پیکیجز: ہنزہ، سکردو اور کشمیر ٹرپس' : 'Pakistan Tour Packages: Hunza, Skardu & Kashmir Trips';
-  const fullTitle = title ? `${title} | Safar-e-Parbat` : defaultTitle;
+  // Exactly 50-60 characters, main topic near the front
+  const defaultTitle = isUrdu ? 'پاکستان ٹور پیکیجز: ہنزہ و سکردو | سفر پربت' : 'Pakistan Tour Packages: Hunza & Skardu | Safar-e-Parbat';
+  const fullTitle = title ? (title.includes('Safar-e-Parbat') ? title : `${title} | Safar-e-Parbat`) : defaultTitle;
   
   // Concise description (<= 135 chars)
   const rawDescription = description || (isUrdu ? defaultDescriptionUr : defaultDescriptionEn);
@@ -42,7 +42,7 @@ export const SEO: React.FC<SEOProps> = ({
   
   const metaKeywords = keywords || (isUrdu ? defaultKeywordsUr : defaultKeywordsEn);
 
-  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://safar-e-parbat.ai.studio';
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://safareparbat.com';
   const fullCanonical = canonicalUrl 
     ? (canonicalUrl.startsWith('http') ? canonicalUrl : `${currentOrigin}${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`)
     : (typeof window !== 'undefined' ? window.location.href : currentOrigin);

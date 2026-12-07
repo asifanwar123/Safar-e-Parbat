@@ -1,7 +1,6 @@
 import React from 'react';
 import { Language } from '../types';
 import { Facebook, Play, ExternalLink, Sparkles, Video } from 'lucide-react';
-import AdsterraVerticalBanner from './AdsterraVerticalBanner';
 
 interface FacebookVideoShowcaseProps {
   lang: Language;
@@ -46,7 +45,7 @@ export const FacebookVideoShowcase: React.FC<FacebookVideoShowcaseProps> = ({ la
         </div>
 
         {/* Video Player Card Container */}
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="bg-gray-800/80 border border-gray-700/80 rounded-3xl p-4 sm:p-6 md:p-8 shadow-2xl backdrop-blur-md">
             
             {/* Top Bar with Facebook branding & CTA */}
@@ -78,29 +77,21 @@ export const FacebookVideoShowcase: React.FC<FacebookVideoShowcaseProps> = ({ la
               </a>
             </div>
 
-            {/* Embedded Video + Ad Container */}
-            <div className="relative w-full overflow-hidden rounded-2xl bg-black/60 shadow-inner p-3 sm:p-5">
-              <div className="flex flex-col lg:flex-row items-center justify-center gap-6">
-                {/* Responsive Facebook Video Player */}
-                <div className="relative w-full max-w-[560px] aspect-[560/315] rounded-xl overflow-hidden shadow-2xl border border-gray-800 flex-1">
-                  <iframe
-                    src={iframeSrc}
-                    title="Safar-e-Parbat Facebook Video Reel"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 'none', overflow: 'hidden' }}
-                    scrolling="no"
-                    frameBorder="0"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    allowFullScreen={true}
-                    className="w-full h-full"
-                  />
-                </div>
-
-                {/* Vertical 160x300 Ad Unit */}
-                <div className="flex-shrink-0 flex items-center justify-center">
-                  <AdsterraVerticalBanner />
-                </div>
+            {/* Embedded Video Iframe Container */}
+            <div className="relative w-full overflow-hidden rounded-2xl bg-black shadow-inner flex justify-center items-center py-2 sm:py-4">
+              <div className="relative w-full max-w-[560px] aspect-[560/315] rounded-xl overflow-hidden shadow-2xl border border-gray-800">
+                <iframe
+                  src={iframeSrc}
+                  title="Safar-e-Parbat Facebook Video Reel"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 'none', overflow: 'hidden' }}
+                  scrolling="no"
+                  frameBorder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowFullScreen={true}
+                  className="w-full h-full"
+                />
               </div>
             </div>
 

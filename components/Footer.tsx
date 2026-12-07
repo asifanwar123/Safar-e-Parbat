@@ -64,9 +64,9 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
                 "پاکستان کے شاندار مناظر کی سیر کے لیے آپ کا قابل اعتماد ساتھی۔ ہنزہ کی چوٹیوں سے لے کر سکردو کی جھیلوں تک، ہم آپ کے سفر کو یادگار بناتے ہیں۔"}
             </p>
             <div className={`flex gap-4 pt-2 ${isUrdu ? 'justify-end' : ''}`}>
-              <a href="https://www.facebook.com/safareparbat" target="_blank" rel="noopener noreferrer" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Facebook size={20} /></a>
-              <a href="#" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Instagram size={20} /></a>
-              <a href="#" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Twitter size={20} /></a>
+              <a href="https://www.facebook.com/safareparbat" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Facebook size={20} /></a>
+              <a href="https://instagram.com/safareparbat" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Instagram size={20} /></a>
+              <a href="https://twitter.com/safareparbat" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="bg-brand-800 p-2.5 rounded-full hover:bg-white hover:text-brand-900 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"><Twitter size={20} /></a>
             </div>
           </div>
 
