@@ -109,11 +109,6 @@ export const SEO: React.FC<SEOProps> = ({
       {/* Canonical URL */}
       {!noindex && <link rel="canonical" href={fullCanonical} />}
 
-      {/* Hreflang Tags for Multilingual SEO pointing to current page canonical */}
-      {!noindex && <link rel="alternate" hrefLang="en" href={fullCanonical} />}
-      {!noindex && <link rel="alternate" hrefLang="ur" href={fullCanonical} />}
-      {!noindex && <link rel="alternate" hrefLang="x-default" href={fullCanonical} />}
-
       {/* Open Graph (Facebook / WhatsApp / LinkedIn) */}
       <meta property="og:site_name" content="Safar-e-Parbat Travel & Tourism" />
       <meta property="og:title" content={fullTitle} />
@@ -123,6 +118,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:alt" content={title || "Safar-e-Parbat Pakistan Tour"} />
       <meta property="og:locale" content={isUrdu ? 'ur_PK' : 'en_US'} />
+      <meta property="og:locale:alternate" content={isUrdu ? 'en_US' : 'ur_PK'} />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />

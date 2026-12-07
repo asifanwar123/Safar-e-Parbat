@@ -89,20 +89,35 @@ function isKnownRoute(cleanPath: string): boolean {
   return Boolean(ROUTE_META[cleanPath]) || /^\/packages\/[a-zA-Z0-9_-]+$/.test(cleanPath);
 }
 
-function injectRouteSEO(html: string, pathname: string): { html: string; status: number } {
+function getEffectiveOrigin(req: express.Request): string {
+  const rawHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+  const rawProto = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+  const hostNoPort = rawHost.replace(/:\d+$/, '').toLowerCase();
+
+  if (!rawHost || hostNoPort === 'safareparbat.com' || hostNoPort === 'www.safareparbat.com') {
+    return ORIGIN;
+  }
+  return `${rawProto}://${rawHost}`;
+}
+
+function injectRouteSEO(html: string, pathname: string, effectiveOrigin: string): { html: string; status: number } {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const known = isKnownRoute(cleanPath);
-  const meta = ROUTE_META[cleanPath] || (known
-    ? {
-        title: 'Tour Package Itinerary & Pricing | Safar-e-Parbat',
-        description: 'View detailed tour itinerary, pricing, and inclusions for Pakistan tour packages with Safar-e-Parbat.',
-        canonical: `${ORIGIN}${cleanPath}`,
-      }
-    : {
-        title: 'Page Not Found (404) | Safar-e-Parbat Travel Pakistan',
-        description: 'The requested page could not be found. Explore Pakistan tour packages to Hunza, Skardu & Kashmir.',
-        canonical: `${ORIGIN}${cleanPath}`,
-      });
+  const routeEntry = ROUTE_META[cleanPath];
+  const canonical = `${effectiveOrigin}${cleanPath}`;
+  const meta = routeEntry
+    ? { ...routeEntry, canonical }
+    : known
+      ? {
+          title: 'Tour Package Itinerary & Pricing | Safar-e-Parbat',
+          description: 'View detailed tour itinerary, pricing, and inclusions for Pakistan tour packages with Safar-e-Parbat.',
+          canonical,
+        }
+      : {
+          title: 'Page Not Found (404) | Safar-e-Parbat Travel Pakistan',
+          description: 'The requested page could not be found. Explore Pakistan tour packages to Hunza, Skardu & Kashmir.',
+          canonical,
+        };
 
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
@@ -111,19 +126,20 @@ function injectRouteSEO(html: string, pathname: string): { html: string; status:
     ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
     : 'noindex, nofollow';
 
+  const canonicalReplacement = known
+    ? `<link data-rh="true" rel="canonical" href="${safeCanonical}" />`
+    : '';
+
   const updated = html
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
-    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`)
-    .replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${robotsValue}" />`)
-    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${safeCanonical}" />`)
-    .replace(/<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="en" href="${safeCanonical}" />`)
-    .replace(/<link\s+rel="alternate"\s+hreflang="ur"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="ur" href="${safeCanonical}" />`)
-    .replace(/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/i, `<link rel="alternate" hreflang="x-default" href="${safeCanonical}" />`)
-    .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
-    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`)
-    .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${safeCanonical}" />`)
-    .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`)
-    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`);
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title data-rh="true">${safeTitle}</title>`)
+    .replace(/<meta[^>]*name="description"[^>]*\/?>/i, `<meta data-rh="true" name="description" content="${safeDesc}" />`)
+    .replace(/<meta[^>]*name="robots"[^>]*\/?>/i, `<meta data-rh="true" name="robots" content="${robotsValue}" />`)
+    .replace(/<link[^>]*rel="canonical"[^>]*\/?>/i, canonicalReplacement)
+    .replace(/<meta[^>]*property="og:title"[^>]*\/?>/i, `<meta data-rh="true" property="og:title" content="${safeTitle}" />`)
+    .replace(/<meta[^>]*property="og:description"[^>]*\/?>/i, `<meta data-rh="true" property="og:description" content="${safeDesc}" />`)
+    .replace(/<meta[^>]*property="og:url"[^>]*\/?>/i, `<meta data-rh="true" property="og:url" content="${safeCanonical}" />`)
+    .replace(/<meta[^>]*name="twitter:title"[^>]*\/?>/i, `<meta data-rh="true" name="twitter:title" content="${safeTitle}" />`)
+    .replace(/<meta[^>]*name="twitter:description"[^>]*\/?>/i, `<meta data-rh="true" name="twitter:description" content="${safeDesc}" />`);
 
   return { html: updated, status: known ? 200 : 404 };
 }
@@ -139,6 +155,15 @@ async function startServer() {
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
+    next();
+  });
+
+  // Normalize trailing slashes on non-root paths to align with canonical URLs
+  app.use((req, res, next) => {
+    if (req.path.length > 1 && req.path.endsWith('/') && !req.path.includes('.')) {
+      const query = req.url.slice(req.path.length);
+      return res.redirect(301, req.path.replace(/\/+$/, '') + query);
+    }
     next();
   });
 
@@ -164,7 +189,7 @@ async function startServer() {
         const templatePath = path.resolve(__dirname, 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
         template = await vite.transformIndexHtml(url, template);
-        const { html, status } = injectRouteSEO(template, req.path);
+        const { html, status } = injectRouteSEO(template, req.path, getEffectiveOrigin(req));
         res.status(status).set({ 'Content-Type': 'text/html' }).end(html);
       } catch (e) {
         next(e);
@@ -177,7 +202,7 @@ async function startServer() {
       app.get('*', (req, res) => {
         const indexPath = path.resolve(distPath, 'index.html');
         const rawHtml = fs.readFileSync(indexPath, 'utf-8');
-        const { html, status } = injectRouteSEO(rawHtml, req.path);
+        const { html, status } = injectRouteSEO(rawHtml, req.path, getEffectiveOrigin(req));
         res.status(status).set({ 'Content-Type': 'text/html' }).send(html);
       });
     }
