@@ -825,9 +825,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                           <CloudSun size={14} className="text-emerald-700" />
                           <span>{isUrdu ? "اوپن ویدر لائیو اسٹیشن ڈیٹا" : "Real-Time Station & Satellite Data"}</span>
                         </div>
-                        <h3 className={`text-xl sm:text-2xl font-extrabold text-slate-900 ${isUrdu ? 'font-urdu' : ''}`}>
+                        <p className={`text-xl sm:text-2xl font-extrabold text-slate-900 ${isUrdu ? 'font-urdu' : ''}`}>
                           {isUrdu ? "اہم سیاحتی مقامات کا لائیو موسم" : "Live Travel Weather Forecast"}
-                        </h3>
+                        </p>
                       </div>
 
                       <div className="flex items-center gap-2">
@@ -917,9 +917,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                             <span className="text-xs text-emerald-300 font-bold uppercase tracking-wider block mb-1">
                               {isUrdu ? activeDestObj.regionUr : activeDestObj.regionEn} • {isUrdu ? activeDestObj.altitudeUr : activeDestObj.altitudeEn}
                             </span>
-                            <h4 className={`text-2xl sm:text-3xl font-extrabold text-white mb-2 ${isUrdu ? 'font-urdu' : ''}`}>
+                            <p className={`text-2xl sm:text-3xl font-extrabold text-white mb-2 ${isUrdu ? 'font-urdu' : ''}`}>
                               {isUrdu ? activeDestObj.nameUr : activeDestObj.nameEn}
-                            </h4>
+                            </p>
 
                             <div className={`flex items-center gap-3 my-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
                               <div className="p-3 rounded-2xl bg-black/40 border border-white/10">
@@ -996,9 +996,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                 {activeTab === 'inquiry' && (
                   <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl">
                     <div className={`text-center mb-5 ${isUrdu ? 'font-urdu' : ''}`}>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                      <p className="text-xl sm:text-2xl font-extrabold text-slate-900">
                         {isUrdu ? "کسٹم ٹور یا فوری بکنگ انکوائری" : "Plan Your Tour with Safar-e-Parbat™"}
-                      </h3>
+                      </p>
                       <p className="text-xs sm:text-sm text-slate-600 mt-1">
                         {isUrdu ? "اپنی تفصیلات درج کریں، ہم فوری طور پر واٹس ایپ پر پیکیج کوٹیشن فراہم کریں گے۔" : "Fill the quick form below to receive a personalized quote in minutes."}
                       </p>
@@ -1110,9 +1110,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                           <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></span>
                         </div>
                         <div className={isUrdu ? 'text-right' : 'text-left'}>
-                          <h4 className={`font-black text-base tracking-tight ${isUrdu ? 'font-urdu' : ''}`}>
+                          <p className={`font-black text-base tracking-tight ${isUrdu ? 'font-urdu' : ''}`}>
                             {isUrdu ? "سفر اسسٹنٹ (AI)" : "Safar Assistant"}
-                          </h4>
+                          </p>
                           <p className="text-[11px] text-emerald-300 font-bold tracking-wider uppercase flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             {isUrdu ? "خودکار واٹس ایپ معاون" : "WhatsApp AI Concierge"}
@@ -1251,7 +1251,7 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
               <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={20} className="text-emerald-400" />
-                  <h3 className="font-bold text-lg">{isUrdu ? "ایڈمن تصدیق اور لائیو ٹور مینیجر" : "Admin Auth & Coming Tours Live Manager"}</h3>
+                  <p className="font-bold text-lg">{isUrdu ? "ایڈمن تصدیق اور لائیو ٹور مینیجر" : "Admin Auth & Coming Tours Live Manager"}</p>
                 </div>
                 <button
                   type="button"
@@ -1314,9 +1314,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-black uppercase text-slate-700 tracking-wider">
+                      <p className="text-sm font-black uppercase text-slate-700 tracking-wider">
                         {isUrdu ? "ٹور پیکجز اور شیڈول میں ترمیم کریں" : "Edit Coming Tour Packages & Schedules"}
-                      </h4>
+                      </p>
                       <button
                         type="button"
                         onClick={() => setIsAddingNewTour(!isAddingNewTour)}
@@ -1330,9 +1330,9 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                     {/* Add New Tour Form Modal / Accordion */}
                     {isAddingNewTour && (
                       <form onSubmit={handleCreateNewTour} className="bg-emerald-50/70 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
-                        <h5 className="font-bold text-emerald-900 text-xs uppercase tracking-wide">
+                        <p className="font-bold text-emerald-900 text-xs uppercase tracking-wide">
                           {isUrdu ? "نیا آنے والا ٹور شامل کریں (آن لائن اسٹور میں مستقل محفوظ ہوگا)" : "Create New Coming Tour (Permanent Live Save)"}
-                        </h5>
+                        </p>
 
                         <div>
                           <label className="text-[11px] font-bold text-slate-600 block mb-1">Tour Title (English & Urdu)</label>
@@ -1800,7 +1800,7 @@ const RightSideFloatingHub: React.FC<RightSideFloatingHubProps> = ({ lang }) => 
                           ) : (
                             <div className="flex items-center justify-between">
                               <div>
-                                <h5 className="font-bold text-slate-900 text-sm">{pkg.titleEn}</h5>
+                                <p className="font-bold text-slate-900 text-sm">{pkg.titleEn}</p>
                                 <p className="text-xs text-slate-500">{pkg.dates || pkg.durationEn}</p>
                               </div>
                               <div className="flex items-center gap-2">

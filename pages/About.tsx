@@ -359,9 +359,9 @@ const About: React.FC<AboutProps> = ({ lang }) => {
               </div>
               
               <div className="flex-grow space-y-3 md:space-y-4">
-                  <h3 className={`text-xs md:text-sm font-bold text-brand-600 uppercase tracking-widest ${isUrdu ? 'font-urdu' : ''}`}>
+                  <p className={`text-xs md:text-sm font-bold text-brand-600 uppercase tracking-widest ${isUrdu ? 'font-urdu' : ''}`}>
                       {t.ceo.title}
-                  </h3>
+                  </p>
                   <h2 className={`text-2xl md:text-3xl font-bold text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>
                       {t.ceo.name}
                   </h2>

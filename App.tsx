@@ -1,7 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import SEO from './components/SEO';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -153,6 +154,31 @@ const App: React.FC = () => {
                   <Route path="/travel-history" element={<TravelHistory lang={lang} />} />
                   <Route path="/privacy" element={<PrivacyPolicy lang={lang} />} />
                   <Route path="/terms" element={<TermsOfService lang={lang} />} />
+                  <Route
+                    path="*"
+                    element={
+                      <div className="min-h-[70vh] pt-28 pb-16 px-4 flex flex-col items-center justify-center text-center">
+                        <SEO title="Page Not Found" description="The requested page could not be found." lang={lang} noindex />
+                        <h1 className="text-4xl md:text-5xl font-black text-brand-900 mb-3">404</h1>
+                        <h2 className="text-xl font-bold text-gray-800 mb-4">
+                          {lang === 'ur' ? 'صفحہ نہیں ملا' : 'Page Not Found'}
+                        </h2>
+                        <p className="text-gray-600 max-w-md mb-8">
+                          {lang === 'ur'
+                            ? 'معذرت، آپ کا مطلوبہ صفحہ موجود نہیں ہے۔ براہ کرم ہوم پیج یا ٹور پیکیجز پر جائیں۔'
+                            : 'Sorry, the page you are looking for does not exist or has been moved.'}
+                        </p>
+                        <div className="flex flex-wrap gap-4 justify-center">
+                          <Link to="/" className="px-6 py-3 rounded-full bg-brand-600 text-white font-bold hover:bg-brand-700 transition">
+                            {lang === 'ur' ? 'ہوم پیج' : 'Go to Home'}
+                          </Link>
+                          <Link to="/packages" className="px-6 py-3 rounded-full border border-brand-600 text-brand-700 font-bold hover:bg-brand-50 transition">
+                            {lang === 'ur' ? 'ٹور پیکیجز دیکھیں' : 'Browse Tour Packages'}
+                          </Link>
+                        </div>
+                      </div>
+                    }
+                  />
               </Routes>
               </main>
               <RightSideFloatingHub lang={lang} />

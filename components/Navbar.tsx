@@ -305,9 +305,9 @@ const Navbar: React.FC<NavbarProps> = ({ lang, setLang }) => {
                   <Smartphone className="h-6 w-6 text-emerald-400" />
                 </div>
                 <div>
-                  <h3 className={`text-xl font-bold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                  <p className={`text-xl font-bold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     {isUrdu ? "ایپلیکیشن انسٹال کریں" : "Install Safar-e-Parbat"}
-                  </h3>
+                  </p>
                   <p className={`text-xs text-brand-200 mt-0.5 ${isUrdu ? 'font-urdu text-right' : 'font-sans'}`}>
                     {isUrdu ? "ٹریول اسسٹنٹ کو ہوم اسکرین پر حاصل کریں" : "Add our travel buddy to your Home Screen"}
                   </p>

@@ -642,9 +642,9 @@ const DestinationWeatherWidget: React.FC<DestinationWeatherWidgetProps> = ({ lan
                       </div>
 
                       <div>
-                        <h4 className={`font-bold text-sm text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>
+                        <h3 className={`font-bold text-sm text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>
                           {isUrdu ? dest.nameUr : dest.nameEn}
-                        </h4>
+                        </h3>
                         <p className={`text-[11px] text-gray-500 ${isUrdu ? 'font-urdu' : ''}`}>
                           {isUrdu ? info.labelUr : info.labelEn}
                         </p>

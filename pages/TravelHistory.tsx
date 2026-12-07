@@ -17,9 +17,9 @@ const TravelHistory: React.FC<TravelHistoryProps> = ({ lang }) => {
   return (
     <div className="pt-20 min-h-screen bg-gray-50 pb-20">
       <SEO 
-        title={isUrdu ? "ماضی کے کامیاب ٹورز اور یادیں - کشمیر، ہنزہ، سکردو" : "Travel History & Past Expeditions - Kashmir, Hunza, Skardu, Swat"}
-        description={isUrdu ? "سفرِ پربت کے ماضی کے کامیاب ٹورز، فیملی کاروانز، اور یادگار ترین لمحات کی تفصیلات۔ ہنزہ، سکردو، کشمیر اور سوات کے خوبصورت سفر۔" : "Take a look at Safar-e-Parbat's successful past expeditions to Kashmir, Hunza, Skardu, Swat, and the China Border. View traveler diaries, feedback, and photos."}
-        keywords="Safar-e-Parbat travel history, past group tours Pakistan, Kashmir tour diaries, Hunza past trips, Skardu traveler list, Swat valley memories, corporate retreats Pakistan"
+        title={isUrdu ? "سفری تاریخ و یادگار ٹورز | سفرِ پربت" : "Travel History & Past Expeditions"}
+        description={isUrdu ? "سفرِ پربت کے ماضی کے کامیاب ٹورز، فیملی کاروانز اور یادگار لمحات کی تفصیلات۔" : "View Safar-e-Parbat past expeditions to Kashmir, Hunza, Skardu & Swat with traveler diaries and photos."}
+        keywords="Safar-e-Parbat travel history, past group tours Pakistan, Hunza past trips, Skardu traveler list"
         canonicalUrl="/travel-history"
         lang={lang}
       />

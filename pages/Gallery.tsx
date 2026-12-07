@@ -56,9 +56,9 @@ const Gallery: React.FC<GalleryProps> = ({ lang }) => {
   return (
     <div className="pt-20 min-h-screen bg-white pb-0">
       <SEO 
-        title={isUrdu ? "گیلری - کشمیر، ہنزہ، سکردو اور سوات کے حسین مناظر" : "Photo Gallery - Kashmir, Hunza, Skardu, Swat Tourism Landscapes"}
-        description={isUrdu ? "کشمیر، ہنزہ، سکردو، سوات، عطا آباد جھیل، جھیل سیف الملوک اور خنجراب پاس کی دلکش اور خوبصورت تصاویر۔" : "Explore breathtaking high-resolution photos of Kashmir, Hunza Valley, Skardu, Swat Valley, Attabad Lake, and China Border (Khunjerab Pass) with Safar-e-Parbat."}
-        keywords="Pakistan tourism photos, Kashmir valley pictures, Hunza valley gallery, Skardu landscapes, Swat Kalam photos, Saif-ul-Malook lake, Attabad lake photography, northern areas gallery"
+        title={isUrdu ? "تصویری گیلری: ہنزہ، سکردو و کشمیر" : "Pakistan Tour Photo Gallery: Hunza & Skardu"}
+        description={isUrdu ? "کشمیر، ہنزہ، سکردو، سوات اور خنجراب پاس کی دلکش اور خوبصورت سفری تصاویر۔" : "Explore real photos from our expeditions across Hunza, Skardu, Kashmir, Swat, and Khunjerab Pass."}
+        keywords="Pakistan tourism photos, Hunza valley gallery, Skardu landscapes, Kashmir valley pictures"
         canonicalUrl="/gallery"
         lang={lang}
       />

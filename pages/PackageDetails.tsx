@@ -64,17 +64,18 @@ const PackageDetails: React.FC<PackageDetailsProps> = ({ lang }) => {
           description="The requested tour package could not be found."
           canonicalUrl={`/packages/${id || ''}`}
           lang={lang}
+          noindex
         />
-        <h2 className="text-2xl font-bold text-gray-700">{t.notFound}</h2>
+        <h1 className="text-2xl font-bold text-gray-700">{t.notFound}</h1>
         <Link to="/packages" className="mt-4 text-brand-600 hover:underline">Back to Packages</Link>
       </div>
     );
   }
 
-  const pageTitle = isUrdu ? `${pkg.titleUr} - سفرِ پربت` : `${pkg.titleEn} (${pkg.durationEn}) - Safar-e-Parbat`;
+  const pageTitle = isUrdu ? `${pkg.titleUr} | سفرِ پربت` : `${pkg.titleEn} Tour | Safar-e-Parbat`;
   const pageDescription = isUrdu 
     ? `${pkg.descriptionUr} قیمت: ${pkg.price}۔ پیکیج میں ٹرانسپورٹ، رہائش اور گائیڈ شامل ہیں۔`
-    : `${pkg.descriptionEn} Starting at ${pkg.price}. Includes ${pkg.inclusionsEn.join(', ')}. Book with Safar-e-Parbat!`;
+    : `${pkg.descriptionEn} Starting at ${pkg.price}. Includes ${pkg.inclusionsEn.join(', ')}.`;
   const pageKeywords = `${pkg.titleEn}, ${pkg.locationEn}, Pakistan tour package, ${pkg.durationEn}, Safar-e-Parbat tours, book trip to ${pkg.locationEn}`;
 
   return (

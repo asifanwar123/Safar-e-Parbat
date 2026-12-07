@@ -16,9 +16,9 @@ const Contact: React.FC<ContactProps> = ({ lang }) => {
   return (
     <div className="pt-20 min-h-screen bg-gray-50 pb-20">
       <SEO 
-        title={isUrdu ? "ہم سے رابطہ کریں - ٹور بکنگ ہاٹ لائن" : "Contact Us - Book Kashmir, Hunza, Skardu, Swat Tours"}
-        description={isUrdu ? "سفرِ پربت ٹریول اینڈ ٹورازم سے رابطہ کریں۔ ہنزہ، سکردو، کشمیر اور سوات ٹور بکنگ ہاٹ لائن: 0333-4737025، ای میل: shahidaminyasir2@gmail.com" : "Contact Safar-e-Parbat for tour bookings to Kashmir, Hunza, Skardu, Swat, and China Border. Plan custom honeymoon, corporate, or family group tours. Phone: +92 333 4737025."}
-        keywords="Book Pakistan tour, contact Safar-e-Parbat, Kashmir tour booking, Hunza tour reservations, Skardu trip contact, Swat travel agency, tourism office Kabirwala, tour operator phone Pakistan"
+        title={isUrdu ? "رابطہ کریں: ٹور بکنگ ہاٹ لائن" : "Contact Us: Book Pakistan Tour Packages"}
+        description={isUrdu ? "سفرِ پربت سے رابطہ کریں۔ ہنزہ، سکردو، کشمیر اور سوات ٹور بکنگ ہاٹ لائن: 0333-4737025۔" : "Contact Safar-e-Parbat to book Kashmir, Hunza, Skardu & Swat tours. Custom family & group trips: +92 333 4737025."}
+        keywords="Book Pakistan tour, contact Safar-e-Parbat, Hunza tour booking, Skardu trip contact"
         canonicalUrl="/contact"
         lang={lang}
       />

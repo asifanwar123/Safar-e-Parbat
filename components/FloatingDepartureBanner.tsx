@@ -95,9 +95,9 @@ export const FloatingDepartureBanner: React.FC<FloatingDepartureBannerProps> = (
                     {currentPkg.rating}
                   </span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-black text-white truncate mt-1">
+                <p className="text-xs sm:text-sm font-black text-white truncate mt-1">
                   {isUrdu ? currentPkg.titleUr : currentPkg.titleEn}
-                </h4>
+                </p>
                 <p className="text-[10px] text-slate-400 mt-0.5 truncate flex items-center gap-1">
                   <Calendar size={10} className="text-emerald-400 shrink-0" />
                   <span>{currentPkg.dates || (isUrdu ? "ہفتہ وار روانگی" : "Weekly Schedule")}</span>

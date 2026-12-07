@@ -551,7 +551,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
                            {comment.name.charAt(0).toUpperCase()}
                          </div>
                          <div>
-                           <h4 className={`font-bold text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>{comment.name}</h4>
+                           <h3 className={`font-bold text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>{comment.name}</h3>
                            <div className={`flex items-center text-xs md:text-sm text-gray-500 gap-1 ${isUrdu ? 'flex-row-reverse justify-end' : ''}`}>
                              <MapPin size={12} />
                              <span>{comment.date}</span>
@@ -585,7 +585,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
                            {testimonial.name.charAt(0)}
                          </div>
                          <div>
-                           <h4 className={`font-bold text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>{testimonial.name}</h4>
+                           <h3 className={`font-bold text-gray-900 ${isUrdu ? 'font-urdu' : ''}`}>{testimonial.name}</h3>
                            <div className={`flex items-center text-xs md:text-sm text-gray-500 gap-1 ${isUrdu ? 'flex-row-reverse justify-end' : ''}`}>
                              <MapPin size={12} />
                              <span>{testimonial.location}</span>

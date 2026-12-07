@@ -52,7 +52,7 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
             <div className={`flex items-center gap-3 ${isUrdu ? 'flex-row-reverse justify-start' : ''}`}>
                <img src={LOGO_URL} alt="Safar-e-Parbat" className="h-14 w-14 rounded-full border-2 border-brand-500 shadow-lg" referrerPolicy="no-referrer" />
                <div className={`flex flex-col leading-tight ${isUrdu ? 'items-end' : 'items-start'}`}>
-                  <h3 className={`text-2xl font-bold tracking-tight ${isUrdu ? 'font-urdu' : ''}`}>{lang === 'en' ? 'Safar-e-Parbat™' : 'سفر پربت™'}</h3>
+                  <span className={`text-2xl font-bold tracking-tight ${isUrdu ? 'font-urdu' : ''}`}>{lang === 'en' ? 'Safar-e-Parbat™' : 'سفر پربت™'}</span>
                   <span className={`text-[10px] md:text-xs font-medium text-brand-400 tracking-[0.05em] uppercase italic ${isUrdu ? 'font-urdu' : ''}`}>
                     {lang === 'en' ? 'Travel & Tourism (SMC Private) Limited' : 'ٹریول اینڈ ٹورازم (ایس ایم سی پرائیویٹ) لمیٹڈ'}
                   </span>
@@ -72,10 +72,10 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
 
           {/* Quick Links */}
           <div className={`${isUrdu ? 'md:text-right' : ''}`}>
-             <h3 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block ${isUrdu ? 'font-urdu' : ''}`}>
+             <h2 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block ${isUrdu ? 'font-urdu' : ''}`}>
                 {isUrdu ? 'فوری روابط' : 'Quick Links'}
                 <span className={`absolute bottom-0 ${isUrdu ? 'right-0' : 'left-0'} w-1/2 h-0.5 bg-brand-500`}></span>
-             </h3>
+             </h2>
              <ul className="space-y-3">
                 {quickLinks.map((link, index) => (
                   <li key={index}>
@@ -113,10 +113,10 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
 
           {/* Other Pages */}
           <div className={`${isUrdu ? 'md:text-right' : ''}`}>
-             <h3 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block ${isUrdu ? 'font-urdu' : ''}`}>
+             <h2 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block ${isUrdu ? 'font-urdu' : ''}`}>
                 {isUrdu ? 'دیگر صفحات' : 'Other Pages'}
                 <span className={`absolute bottom-0 ${isUrdu ? 'right-0' : 'left-0'} w-1/2 h-0.5 bg-brand-500`}></span>
-             </h3>
+             </h2>
              <ul className="space-y-3">
                 {otherPages.map((link, index) => (
                   <li key={index}>
@@ -154,17 +154,17 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
 
           {/* Contact Info */}
           <div className={`space-y-6 ${isUrdu ? 'font-urdu' : ''}`}>
-            <h3 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block`}>
+            <h2 className={`text-xl font-bold mb-6 text-brand-100 relative inline-block`}>
                 {t.title}
                 <span className={`absolute bottom-0 ${isUrdu ? 'right-0' : 'left-0'} w-1/2 h-0.5 bg-brand-500`}></span>
-            </h3>
+            </h2>
             
             <div className={`flex items-start gap-4 group ${isUrdu ? 'flex-row-reverse' : ''}`}>
               <div className="bg-brand-800 p-2 rounded-lg text-brand-400 group-hover:text-white transition-colors">
                  <MapPin size={20} />
               </div>
               <div>
-                <h4 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'پتہ' : 'Address'}</h4>
+                <h3 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'پتہ' : 'Address'}</h3>
                 <p className="text-gray-300 text-sm leading-relaxed">{t.address}</p>
               </div>
             </div>
@@ -174,7 +174,7 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
                  <Phone size={20} />
               </div>
               <div>
-                <h4 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'فون' : 'Phone'}</h4>
+                <h3 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'فون' : 'Phone'}</h3>
                 <p className="text-gray-300" dir="ltr">{t.phone}</p>
               </div>
             </div>
@@ -184,7 +184,7 @@ const Footer: React.FC<FooterProps> = ({ lang }) => {
                  <Mail size={20} />
               </div>
               <div>
-                <h4 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'ای میل' : 'Email'}</h4>
+                <h3 className="font-semibold text-brand-200 text-sm mb-1">{isUrdu ? 'ای میل' : 'Email'}</h3>
                 <p className="text-gray-300 break-all text-sm" dir="ltr">{t.email}</p>
               </div>
             </div>

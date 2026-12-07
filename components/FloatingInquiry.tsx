@@ -59,9 +59,9 @@ const FloatingInquiry: React.FC<FloatingInquiryProps> = ({ lang }) => {
                   <MessageCircle size={24} />
                 </div>
                 <div>
-                  <h3 className={`font-bold ${isUrdu ? 'font-urdu' : ''}`}>
+                  <p className={`font-bold ${isUrdu ? 'font-urdu' : ''}`}>
                     {isUrdu ? 'انکوائری کریں' : 'Travel Inquiry'}
-                  </h3>
+                  </p>
                   <p className="text-xs opacity-80">
                     {isUrdu ? 'ہم آپ کی مدد کے لیے تیار ہیں' : 'We typically reply in minutes'}
                   </p>

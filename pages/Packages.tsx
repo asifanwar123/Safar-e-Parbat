@@ -48,9 +48,9 @@ const Packages: React.FC<PackagesProps> = ({ lang }) => {
   return (
     <div className="pt-20 bg-gray-50 min-h-screen pb-20">
       <SEO 
-        title={isUrdu ? "ٹور پیکیجز اور قیمتیں - کشمیر، ہنزہ، سکردو، سوات" : "Tour Packages & Prices - Kashmir, Hunza, Skardu, Swat, China Border"}
-        description={isUrdu ? "کشمیر، ہنزہ، سکردو، سوات، گلگت اور خنجراب پاس کے فیملی اور گروپ ٹور پیکیجز کی قیمتیں اور تفصیلات۔ ملتان، لاہور اور اسلام آباد سے روانگی۔" : "Explore our premium tour packages to Kashmir, Hunza Valley, Skardu, Swat Valley, and China Border (Khunjerab Pass). Find competitive prices for family, corporate, and honeymoon tours in Pakistan."}
-        keywords="Pakistan tour packages, Hunza package price, Skardu travel cost, Kashmir tour packages, Swat tour rates, China Border tour cost, Khunjerab Pass trip prices, Pakistan tourism packages, luxury tour rates Pakistan"
+        title={isUrdu ? "ٹور پیکیجز: کشمیر، ہنزہ و سکردو" : "Tour Packages: Hunza, Skardu & Kashmir"}
+        description={isUrdu ? "کشمیر، ہنزہ، سکردو اور سوات کے فیملی اور گروپ ٹور پیکیجز کی قیمتیں اور تفصیلات۔" : "Explore Hunza, Skardu, Kashmir & Swat tour packages with luxury transport, hotels, and competitive prices."}
+        keywords="Pakistan tour packages, Hunza package price, Skardu travel cost, Kashmir tour packages, Swat tour rates"
         canonicalUrl="/packages"
         lang={lang}
       />
@@ -297,6 +297,11 @@ const Packages: React.FC<PackagesProps> = ({ lang }) => {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`mb-8 text-center ${isUrdu ? 'font-urdu' : ''}`}>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+            {isUrdu ? 'تمام دستیاب ٹور پیکیجز' : 'All Featured Pakistan Tour Packages'}
+          </h2>
+        </div>
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map((n) => (

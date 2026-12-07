@@ -427,10 +427,10 @@ const RegionalTours: React.FC<RegionalToursProps> = ({ lang }) => {
                       
                       {/* Description Card */}
                       <div className="space-y-3">
-                        <h4 className={`text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
+                        <h3 className={`text-xl md:text-2xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
                           <Sparkles className="text-brand-500" size={20} />
                           <span>{isUrdu ? "ایک نظر میں:" : "Overview & Background:"}</span>
-                        </h4>
+                        </h3>
                         <p className={`text-gray-700 text-base md:text-lg leading-relaxed ${isUrdu ? 'font-urdu' : ''}`}>
                           {isUrdu ? activeRegion.descUr : activeRegion.descEn}
                         </p>
@@ -454,10 +454,10 @@ const RegionalTours: React.FC<RegionalToursProps> = ({ lang }) => {
 
                       {/* Famous Spots */}
                       <div className="space-y-4">
-                        <h4 className={`text-xl font-bold text-gray-950 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
+                        <h3 className={`text-xl font-bold text-gray-950 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
                           <Map className="text-brand-500" size={18} />
                           <span>{isUrdu ? "معزز سیاحتی مقامات جو ہم وزٹ کریں گے:" : "Key Destinations Covered:"}</span>
-                        </h4>
+                        </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {(isUrdu ? activeRegion.spotsUr : activeRegion.spotsEn).map((spot, i) => (
                             <div 
@@ -475,10 +475,10 @@ const RegionalTours: React.FC<RegionalToursProps> = ({ lang }) => {
 
                       {/* Customized Standard Itinerary */}
                       <div className="space-y-4">
-                        <h4 className={`text-xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
+                        <h3 className={`text-xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
                           <Calendar className="text-brand-500" size={18} />
                           <span>{isUrdu ? "مثالی سفری منصوبہ (ملتان سے ملتان):" : "Recommended Itinerary (Multan to Multan):"}</span>
-                        </h4>
+                        </h3>
                         <div className="relative border-l border-gray-200 ml-4 space-y-6 pt-2">
                           {(isUrdu ? activeRegion.itineraryUr : activeRegion.itineraryEn).map((day, dIdx) => (
                             <div key={dIdx} className="relative pl-6">
@@ -499,10 +499,10 @@ const RegionalTours: React.FC<RegionalToursProps> = ({ lang }) => {
 
                       {/* Premium Inclusions */}
                       <div className="space-y-4">
-                        <h4 className={`text-xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
+                        <h3 className={`text-xl font-bold text-gray-900 flex items-center gap-2 ${isUrdu ? 'flex-row-reverse' : ''}`}>
                           <ShieldCheck className="text-brand-500" size={18} />
                           <span>{isUrdu ? "پیکیج میں شامل پریمیم سہولیات:" : "What's Included (Standard):"}</span>
-                        </h4>
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {(isUrdu ? activeRegion.inclusionsUr : activeRegion.inclusionsEn).map((inc, i) => (
                             <div 
@@ -524,9 +524,9 @@ const RegionalTours: React.FC<RegionalToursProps> = ({ lang }) => {
                       {/* Heading description */}
                       <div className="text-center mb-4">
                         <Landmark className="mx-auto text-brand-600 mb-2 animate-bounce" size={32} />
-                        <h4 className="text-lg font-bold text-gray-900">
+                        <h3 className="text-lg font-bold text-gray-900">
                           {isUrdu ? "روانگی ملتان - براہ راست واٹس ایپ بکنگ" : "Multan Departure Booking Form"}
-                        </h4>
+                        </h3>
                         <p className="text-xs text-gray-500 mt-1">
                           {isUrdu 
                             ? "توجہ فرمائیں، آپ ملتان سے روانہ ہونے والے ٹور کی بکنگ کر رہے ہیں۔ اپنی معلومات درج کریں، ہم آپ سے واٹس ایپ پر فوری رابطہ کریں گے۔"
