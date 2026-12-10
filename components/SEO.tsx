@@ -16,7 +16,7 @@ interface SEOProps {
 const defaultDescriptionEn = "Book top-rated Pakistan tour packages to Hunza, Skardu, Kashmir & Swat with Safar-e-Parbat. Luxury transport & expert guides.";
 const defaultDescriptionUr = "بہترین پاکستان ٹور پیکیجز بک کریں۔ ہنزہ، سکردو، سوات اور کشمیر کی سیر کریں۔";
 
-const defaultKeywordsEn = "Pakistan tour packages, Hunza valley tour, Skardu tour, Kashmir travel packages, Swat valley trip, Northern Pakistan tourism, Khunjerab Pass, Safar-e-Parbat, Multan tours";
+const defaultKeywordsEn = "Pakistan tourism website, Pakistan tourism packages, Best tourism websites in Pakistan, Pakistan Tourism Development Corporation, Ministry of Tourism Pakistan, Pakistan Tourism Statistics, Pakistan tourism ranking in world, Hunza valley tour, Skardu tour, Kashmir travel packages, Swat valley trip, Northern Pakistan tourism, Khunjerab Pass, Safar-e-Parbat, Multan tours";
 const defaultKeywordsUr = "پاکستان ٹور پیکیجز, ہنزہ ویلی ٹور, سکردو ٹور, کشمیر ٹریول پیکیجز, سوات ویلی, شمالی علاقہ جات, سفر پربت";
 
 const defaultImage = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXNfoOW8gkcMJT4oB8U9ek5VU99sbX8iN5Wexb90sxtida_FpqS5MKUeyMvyn29CQ0HPckkRVAcweYacBGuW6-AgKMiyEifswoBmrp17rS_6zZQcqCzPto3M1skyEW4EFpMTdUrKs-91Tv-ehgGdZw9vvoajqt0L58-PI3S60idcSSNmTBeuuPffrKph0/s1600/Saif-ul-malook%20Lake.jpg";

@@ -105,7 +105,7 @@ const About: React.FC<AboutProps> = ({ lang }) => {
       <SEO 
         title={isUrdu ? "ہمارے بارے میں - سفرِ پربت ٹریول اینڈ ٹورازم" : "About Us - Safar-e-Parbat Travel & Tourism Pakistan"}
         description={isUrdu ? "سفرِ پربت ٹریول اینڈ ٹورازم کی کہانی، مشن اور بانی شاہد امین یاسر کا پیغام۔ ہم کشمیر، سوات، ہنزہ اور سکردو کے لیے رجسٹرڈ اور محفوظ سیاحتی خدمات فراہم کرتے ہیں۔" : "Learn about Safar-e-Parbat, our journey, mission, SECP registration, DTS license, and message from founder Shahid Amin Yasir. We specialize in tours to Kashmir, Hunza, Skardu, Swat, and across Pakistan."}
-        keywords="About Safar-e-Parbat, Shahid Amin Yasir, Pakistan travel agency, registered tour operator Pakistan, SECP tourism company, Kashmir Hunza Skardu Swat tours, licensed travel agent Pakistan"
+        keywords="Pakistan Tourism Development Corporation, Ministry of Tourism Pakistan, Pakistan Tourism Statistics, Pakistan tourism ranking in world, About Safar-e-Parbat, Shahid Amin Yasir, registered tour operator Pakistan, SECP tourism company"
         canonicalUrl="/about"
         lang={lang}
       />

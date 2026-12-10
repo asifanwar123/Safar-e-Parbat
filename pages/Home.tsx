@@ -117,7 +117,7 @@ const Home: React.FC<HomeProps> = ({ lang }) => {
       <SEO 
         title={isUrdu ? "پاکستان ٹور پیکیجز: ہنزہ اور سکردو" : "Pakistan Tour Packages: Hunza & Skardu"}
         description={isUrdu ? "سفرِ پربت: ہنزہ، سکردو، کشمیر اور سوات کے لیے پرتعیش ٹور پیکیجز۔" : "Book top-rated Pakistan tour packages to Hunza, Skardu, Kashmir & Swat with expert guides."}
-        keywords="Pakistan tour packages, Hunza tour, Skardu trip, Kashmir travel, Safar-e-Parbat"
+        keywords="Pakistan tourism website, Pakistan tourism packages, Best tourism websites in Pakistan, Pakistan Tourism Statistics, Pakistan tourism ranking in world, Hunza tour, Skardu trip, Kashmir travel, Safar-e-Parbat"
         canonicalUrl="/"
         lang={lang}
       />

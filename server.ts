@@ -202,7 +202,7 @@ async function startServer() {
     }
 
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: 'custom',
     });
 
@@ -217,6 +217,7 @@ async function startServer() {
         const templatePath = path.resolve(__dirname, 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
         template = await vite.transformIndexHtml(url, template);
+        template = template.replace(/<script\s+type="module"\s+src="\/@vite\/client"><\/script>\s*/i, '');
         const { html, status } = injectRouteSEO(template, req.path, getEffectiveOrigin(req));
         res.status(status).set({ 'Content-Type': 'text/html' }).end(html);
       } catch (e) {

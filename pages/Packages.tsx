@@ -50,7 +50,7 @@ const Packages: React.FC<PackagesProps> = ({ lang }) => {
       <SEO 
         title={isUrdu ? "ٹور پیکیجز: کشمیر، ہنزہ و سکردو" : "Tour Packages: Hunza, Skardu & Kashmir"}
         description={isUrdu ? "کشمیر، ہنزہ، سکردو اور سوات کے فیملی اور گروپ ٹور پیکیجز کی قیمتیں اور تفصیلات۔" : "Explore Hunza, Skardu, Kashmir & Swat tour packages with luxury transport, hotels, and competitive prices."}
-        keywords="Pakistan tour packages, Hunza package price, Skardu travel cost, Kashmir tour packages, Swat tour rates"
+        keywords="Pakistan tourism packages, Pakistan tourism website, Best tourism websites in Pakistan, Hunza package price, Skardu travel cost, Kashmir tour packages, Swat tour rates"
         canonicalUrl="/packages"
         lang={lang}
       />
